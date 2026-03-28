@@ -1,11 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=IM+Fell+English:ital@0;1&display=swap');
 @import 'tailwindcss';
 
 @theme {
-  --color-accent: #2563eb;
-  --color-accent-light: #3b82f6;
-  --color-marked: #dcfce7;
-  --color-marked-border: #22c55e;
-  --color-bingo: #fbbf24;
+  --color-night: #12111a;
+  --color-night-soft: #1d1b29;
+  --color-parchment: #efe2c2;
+  --color-parchment-soft: #f7efd9;
+  --color-gryff-gold: #c8a04d;
+  --color-gryff-gold-bright: #f3cf86;
+  --color-gryff-crimson: #6f1020;
+  --color-gryff-crimson-bright: #9f2137;
+  --color-silver-mist: #d7d4c6;
+  --font-display: 'Cinzel', serif;
+  --font-body: 'IM Fell English', serif;
 }
 
 html,
@@ -14,8 +21,266 @@ body,
   height: 100%;
 }
 
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: var(--font-body);
+  color: var(--color-parchment-soft);
+  background:
+    radial-gradient(circle at 10% 12%, color-mix(in oklab, var(--color-gryff-gold) 28%, transparent), transparent 34%),
+    radial-gradient(circle at 88% 18%, color-mix(in oklab, var(--color-gryff-crimson) 42%, transparent), transparent 42%),
+    radial-gradient(circle at 55% 88%, color-mix(in oklab, var(--color-gryff-gold) 22%, transparent), transparent 44%),
+    linear-gradient(165deg, #0f0d16 0%, #191726 42%, #191220 100%);
   -webkit-tap-highlight-color: transparent;
+}
+
+.spell-stars {
+  position: relative;
+  isolation: isolate;
+}
+
+.spell-stars::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.28;
+  background-image:
+    radial-gradient(circle at 18% 23%, #fff6d7 0 0.09rem, transparent 0.12rem),
+    radial-gradient(circle at 74% 13%, #f1ddb0 0 0.07rem, transparent 0.11rem),
+    radial-gradient(circle at 36% 72%, #fdf0cc 0 0.09rem, transparent 0.12rem),
+    radial-gradient(circle at 88% 66%, #efd6a3 0 0.08rem, transparent 0.12rem),
+    radial-gradient(circle at 55% 44%, #e4bc73 0 0.06rem, transparent 0.11rem);
+  animation: starsDrift 18s linear infinite alternate;
+}
+
+.parchment-panel {
+  background:
+    linear-gradient(145deg, color-mix(in oklab, var(--color-parchment) 92%, #fff), var(--color-parchment-soft)),
+    repeating-linear-gradient(
+      -22deg,
+      rgb(137 100 34 / 5%) 0,
+      rgb(137 100 34 / 5%) 2px,
+      transparent 2px,
+      transparent 9px
+    );
+  color: #2b180f;
+  border: 2px solid color-mix(in oklab, var(--color-gryff-gold) 65%, #6a4d1f);
+  box-shadow:
+    0 0 0 1px rgb(255 235 188 / 45%) inset,
+    0 14px 34px rgb(5 2 9 / 45%);
+}
+
+.ornate-frame {
+  position: relative;
+}
+
+.ornate-frame::before {
+  content: '';
+  position: absolute;
+  inset: -9px;
+  border: 1px solid rgb(255 224 154 / 64%);
+  border-radius: 1.2rem;
+  pointer-events: none;
+}
+
+.ornate-frame::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 1rem;
+  border: 1px dashed rgb(175 131 49 / 58%);
+  pointer-events: none;
+}
+
+.enchanted-button {
+  background: linear-gradient(135deg, var(--color-gryff-crimson) 0%, var(--color-gryff-crimson-bright) 52%, #7b1628 100%);
+  border: 1px solid rgb(245 199 104 / 48%);
+  box-shadow:
+    0 0 0 1px rgb(255 245 208 / 15%) inset,
+    0 8px 16px rgb(21 7 12 / 42%);
+  transition: transform 180ms ease, box-shadow 220ms ease, filter 220ms ease;
+}
+
+.enchanted-button:hover {
+  transform: translateY(-1px);
+  filter: saturate(1.08);
+  box-shadow:
+    0 0 0 1px rgb(255 233 187 / 30%) inset,
+    0 0 24px rgb(173 129 42 / 26%),
+    0 10px 20px rgb(21 7 12 / 48%);
+}
+
+.enchanted-button:active {
+  transform: translateY(1px) scale(0.995);
+}
+
+.enchanted-grid {
+  background:
+    radial-gradient(circle at center, rgb(198 160 77 / 15%), transparent 68%),
+    linear-gradient(160deg, rgb(23 16 30 / 80%), rgb(18 13 21 / 95%));
+  border: 2px solid rgb(198 160 77 / 70%);
+  box-shadow:
+    0 0 0 1px rgb(255 226 159 / 28%) inset,
+    0 0 30px rgb(9 5 15 / 55%);
+}
+
+.bingo-square {
+  position: relative;
+  overflow: hidden;
+  transition: transform 170ms ease, border-color 170ms ease, box-shadow 170ms ease;
+}
+
+.bingo-square:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: rgb(218 179 94 / 90%);
+  box-shadow: 0 6px 16px rgb(9 5 13 / 36%);
+}
+
+.bingo-square::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(130deg, transparent 0%, rgb(255 247 211 / 42%) 48%, transparent 100%);
+}
+
+.bingo-square-marked {
+  color: #fff4d7;
+  border-color: rgb(218 177 93 / 90%);
+  background: radial-gradient(circle at 18% 8%, rgb(243 207 134 / 30%), transparent 48%),
+    linear-gradient(145deg, #702032, #4d1023 58%, #2f0b16 100%);
+  box-shadow:
+    0 0 0 1px rgb(255 228 173 / 24%) inset,
+    0 0 15px rgb(199 154 64 / 35%);
+  animation: spellCast 560ms ease-out;
+}
+
+.bingo-square-winning {
+  border-color: rgb(255 221 140 / 94%);
+  background: radial-gradient(circle at 50% -10%, rgb(255 234 170 / 60%), rgb(112 23 41 / 80%) 55%, #400613 100%);
+  animation: winningPulse 1.2s ease-in-out infinite;
+}
+
+.bingo-square-marked::after,
+.bingo-square-winning::after,
+.free-space::after {
+  opacity: 1;
+  animation: shimmer 1.6s linear infinite;
+}
+
+.free-space {
+  color: #41220f;
+  border-color: color-mix(in oklab, var(--color-gryff-gold) 72%, #885c29);
+  background:
+    radial-gradient(circle at 50% 14%, rgb(251 242 211 / 95%), rgb(229 207 153 / 70%) 60%, rgb(165 117 54 / 45%) 100%),
+    linear-gradient(160deg, #f6e8bf, #ecd190);
+}
+
+.free-space .free-icon {
+  display: inline-block;
+  margin-bottom: 0.2rem;
+  color: #7a4712;
+  filter: drop-shadow(0 0 7px rgb(250 211 113 / 60%));
+  animation: wandWave 2.2s ease-in-out infinite;
+}
+
+.magic-banner {
+  color: #f8df9f;
+  background: linear-gradient(90deg, rgb(98 18 34 / 70%), rgb(128 36 56 / 82%), rgb(98 18 34 / 70%));
+  border-top: 1px solid rgb(244 202 114 / 35%);
+  border-bottom: 1px solid rgb(244 202 114 / 35%);
+  text-shadow: 0 1px 0 rgb(44 4 14 / 80%);
+  letter-spacing: 0.03em;
+}
+
+.winning-modal {
+  background:
+    radial-gradient(circle at 50% 10%, rgb(226 180 76 / 20%), transparent 52%),
+    rgb(5 3 7 / 77%);
+}
+
+.sparkle-ring {
+  position: absolute;
+  inset: -7px;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 44%, rgb(255 214 133 / 40%), transparent 22%),
+    radial-gradient(circle at 84% 70%, rgb(255 214 133 / 35%), transparent 23%);
+  animation: starsDrift 3.8s ease-in-out infinite alternate;
+}
+
+@keyframes spellCast {
+  0% {
+    transform: scale(0.84);
+    filter: brightness(1.35);
+  }
+  45% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes winningPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 1px rgb(255 238 179 / 30%) inset, 0 0 18px rgb(246 197 93 / 35%);
+  }
+  50% {
+    box-shadow: 0 0 0 1px rgb(255 238 179 / 55%) inset, 0 0 26px rgb(246 197 93 / 55%);
+  }
+}
+
+@keyframes wandWave {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(9deg);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-90%);
+  }
+  100% {
+    transform: translateX(90%);
+  }
+}
+
+@keyframes starsDrift {
+  0% {
+    transform: translateY(-5px);
+  }
+  100% {
+    transform: translateY(5px);
+  }
+}
+
+@media (max-width: 420px) {
+  .ornate-frame::before,
+  .ornate-frame::after {
+    inset: -5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
