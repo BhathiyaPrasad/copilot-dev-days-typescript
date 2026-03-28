@@ -4,17 +4,27 @@ interface BingoModalProps {
 
 export function BingoModal({ onDismiss }: BingoModalProps) {
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-      <div className="bg-white rounded-xl p-6 max-w-xs w-full text-center shadow-xl animate-[bounce_0.5s_ease-out]">
-        <div className="text-5xl mb-4">🎉</div>
-        <h2 className="text-3xl font-bold text-amber-500 mb-2">BINGO!</h2>
-        <p className="text-gray-600 mb-6">You completed a line!</p>
-        
+    <div className="winning-modal fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="parchment-panel ornate-frame relative w-full max-w-sm rounded-2xl px-6 py-8 text-center">
+        <div className="sparkle-ring" aria-hidden="true" />
+
+        <p className="mb-2 text-xs tracking-[0.24em] text-[#6a4120] uppercase">House Magic</p>
+        <h2
+          className="mb-3 text-4xl font-bold text-[#6f0e22]"
+          style={{ fontFamily: 'var(--font-display)' }}
+        >
+          ⚡ BINGO ⚡
+        </h2>
+        <p className="mb-6 text-lg text-[#432312]">
+          You completed a spell line and lit the Great Hall with Gryffindor fire.
+        </p>
+
         <button
           onClick={onDismiss}
-          className="w-full bg-accent text-white font-semibold py-3 px-6 rounded-lg active:bg-accent-light transition-colors"
+          className="enchanted-button w-full rounded-xl px-6 py-3 text-lg font-semibold text-[#fff0c8]"
+          style={{ fontFamily: 'var(--font-display)' }}
         >
-          Keep Playing
+          Return to the Hunt
         </button>
       </div>
     </div>
